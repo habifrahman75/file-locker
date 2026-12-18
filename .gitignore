@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Environment secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Uploaded user files — never commit
+uploads/*
+!uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+tmp/
+backend/tmp/
+
+# Local SQLite database files — never commit user data
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+data/
+backend/data/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archives & exports
+*.zip
+
+# Legacy extracted upload backup (keep out of deployment repo)
+upload/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

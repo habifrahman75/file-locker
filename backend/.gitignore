@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Temporary staging & local uploaded files — never commit user data
+uploads/*
+!uploads/.gitkeep
+tmp/*
+
+# Local SQLite database — contains user data
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/*.db-shm
+data/*.db-wal
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

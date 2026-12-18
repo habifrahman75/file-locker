@@ -1,0 +1,52 @@
+# Render Blueprint for FiLE LoCKeR Backend
+# Docs: https://render.com/docs/blueprint-spec
+# Note: External Neon/Supabase PostgreSQL and Cloudflare R2 credentials
+# are marked sync: false so you enter them securely in the Render Dashboard.
+
+services:
+  - type: web
+    name: file-locker-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MAX_FILE_SIZE_MB
+        value: "100"
+      - key: MAX_FILES_PER_UPLOAD
+        value: "10"
+      - key: CLEANUP_INTERVAL_MINUTES
+        value: "30"
+      - key: DOWNLOAD_TOKEN_TTL_SECONDS
+        value: "60"
+      - key: DOWNLOAD_MODE
+        value: redirect
+      - key: DB_CLIENT
+        value: postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: STORAGE_DRIVER
+        value: r2
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        sync: false
+      - key: R2_SIGNED_URL_TTL_SECONDS
+        value: "60"
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
