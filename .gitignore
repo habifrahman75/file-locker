@@ -3,6 +3,7 @@ node_modules/
 
 # Environment secrets — never commit
 .env
+<<<<<<< HEAD
 .env.*
 !.env.example
 
@@ -22,10 +23,23 @@ backend/tmp/
 *.db-wal
 data/
 backend/data/
+=======
+
+# Uploaded files — do not commit user data
+uploads/*
+!uploads/.gitkeep
+
+# SQLite database — contains user data
+data/*.db
+data/*.sqlite
+data/*.db-shm
+data/*.db-wal
+>>>>>>> a2148f6944dfcd1a2bf86c466852cf01286bd7cd
 
 # Logs
 *.log
 npm-debug.log*
+<<<<<<< HEAD
 yarn-debug.log*
 yarn-error.log*
 
@@ -38,5 +52,13 @@ upload/
 # OS & Editor
 .DS_Store
 Thumbs.db
+=======
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+>>>>>>> a2148f6944dfcd1a2bf86c466852cf01286bd7cd
 .vscode/
 .idea/
