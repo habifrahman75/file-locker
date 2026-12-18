@@ -47,7 +47,7 @@ yarn-error.log*
 *.zip
 
 # Legacy extracted upload backup (keep out of deployment repo)
-upload/
+/upload/
 
 # OS & Editor
 .DS_Store
